@@ -1,0 +1,18 @@
+version: '3'
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    # missing user, runs as root
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: example
+    # missing resource limits
+    privileged: true
+  cache:
+    image: redis:alpine
+    ports:
+      - "6379:6379"  # exposing Redis port
+    read_only: true
